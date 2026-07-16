@@ -1,0 +1,1 @@
+# Running Django apps inside ShinyProxy
