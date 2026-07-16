@@ -1,1 +1,27 @@
 # Running Django apps inside ShinyProxy
+This repository demonstrates how to run Django apps inside ShinyProxy.
+
+## Building the Docker image
+To run the Django app inside ShinyProxy, it should be packaged as a Docker image.
+By default, django ships with its own development server, which is not suitable for production use. Instead, you should use a production-ready server such as Gunicorn or uWSGI. For this purpose you will need to add an entrypoint for your server to your application.\
+In `app/app.py` the following should be present:
+```python
+application = get_wsgi_application()
+```
+To build the Docker image, run the following command:
+```
+docker build -t <image_name> .
+```
+
+## ShinyProxy configuration
+Create a ShinyProxy configuration file (see [application.yml](application.yml) for a complete example), containing:
+```yaml
+- id: django
+  container-image: <image_name>
+  port: 8000
+```
+
+## Screenshot
+![](screenshots/django.png)
+
+**(c) Copyright Open Analytics NV, 2026.**
