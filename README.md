@@ -8,6 +8,18 @@ In `app/app.py` the following should be present:
 ```python
 application = get_wsgi_application()
 ```
+
+On top of that, we should configure django to use the `FORCE_SCRIPT_NAME` environment variable to serve the app under the correct subpath in `app/app.py`:
+```python
+if FORCE_SCRIPT_NAME:
+    settings_kwargs["FORCE_SCRIPT_NAME"] = FORCE_SCRIPT_NAME
+    settings_kwargs["STATIC_URL"] = f"{FORCE_SCRIPT_NAME}/static/"
+else:
+    settings_kwargs["STATIC_URL"] = "/static/"
+
+settings.configure(**settings_kwargs)
+```
+
 To build the Docker image, run the following command:
 ```
 docker build -t <image_name> .
