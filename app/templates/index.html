@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting Form - Django Demo</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="card">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+        <h1>Django Greeting Demo</h1>
+        <p>This is a basic Django application running inside ShinyProxy. Enter your name below to see the greeting page.</p>
+
+        <form action="{% url 'hello' %}" method="get" id="greeting-form">
+            <div class="form-group">
+                <label for="name">Enter your name:</label>
+                <input type="text" id="name" name="name" placeholder="E.g., Jack" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

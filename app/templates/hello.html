@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting - Django Demo</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="card">
+        <h1>Hello, {{ name }}!</h1>
+        <p>This page was loaded dynamically via the URL subpath configured inside ShinyProxy.</p>
+        
+        <a href="{% url 'index' %}" class="btn-link">Back to Form</a>
+    </div>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

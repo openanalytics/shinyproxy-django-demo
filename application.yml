@@ -20,6 +20,8 @@ proxy:
     - id: django
       container-image: <image_name>
       port: 8000
+      container-env:
+        FORCE_SCRIPT_NAME: "/app_direct/django"
 logging:
   file:
     name: shinyproxy.log
