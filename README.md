@@ -21,6 +21,8 @@ proxy:
     - id: django
       container-image: <image_name>
       port: 8000
+      container-env:
+        FORCE_SCRIPT_NAME: "#{proxy.getRuntimeValue('SHINYPROXY_PUBLIC_PATH')}"
 ```
 
 ## Screenshot
