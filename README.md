@@ -16,9 +16,11 @@ docker build -t <image_name> .
 ## ShinyProxy configuration
 Create a ShinyProxy configuration file (see [application.yml](application.yml) for a complete example), containing:
 ```yaml
-- id: django
-  container-image: <image_name>
-  port: 8000
+proxy:
+  spec:
+    - id: django
+      container-image: <image_name>
+      port: 8000
 ```
 
 ## Screenshot
