@@ -22,7 +22,7 @@ settings.configure(**settings_kwargs)
 
 To build the Docker image, run the following command:
 ```
-docker build -t <image_name> .
+docker build -t openanalytics/shinyproxy-django-demo .
 ```
 
 ## ShinyProxy configuration
@@ -31,7 +31,7 @@ Create a ShinyProxy configuration file (see [application.yml](application.yml) f
 proxy:
   specs:
     - id: django
-      container-image: <image_name>
+      container-image: openanalytics/shinyproxy-django-demo
       port: 8000
       container-env:
         FORCE_SCRIPT_NAME: "#{proxy.getRuntimeValue('SHINYPROXY_PUBLIC_PATH')}"

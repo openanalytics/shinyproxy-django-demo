@@ -18,7 +18,7 @@ proxy:
     groups: mathematicians
   specs:
     - id: django
-      container-image: <image_name>
+      container-image: openanalytics/shinyproxy-django-demo
       port: 8000
       container-env:
         FORCE_SCRIPT_NAME: "#{proxy.getRuntimeValue('SHINYPROXY_PUBLIC_PATH')}"
